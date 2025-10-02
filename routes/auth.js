@@ -19,7 +19,7 @@ router.post('/register', [
   body('name').trim().isLength({ min: 2 }).withMessage('Name must be at least 2 characters'),
   body('email').isEmail().normalizeEmail().withMessage('Please provide a valid email'),
   body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters'),
-  body('phone').isMobilePhone().withMessage('Please provide a valid phone number'),
+  body('phone').isLength({ min: 10, max: 15 }).withMessage('Please provide a valid phone number'),
   body('role').isIn(['patient', 'doctor']).withMessage('Role must be either patient or doctor')
 ], async (req, res) => {
   try {
@@ -162,7 +162,7 @@ router.get('/profile', auth, async (req, res) => {
 router.put('/profile', [
   auth,
   body('name').optional().trim().isLength({ min: 2 }).withMessage('Name must be at least 2 characters'),
-  body('phone').optional().isMobilePhone().withMessage('Please provide a valid phone number'),
+  body('phone').optional().isLength({ min: 10, max: 15 }).withMessage('Please provide a valid phone number'),
   body('address').optional().isObject().withMessage('Address must be an object')
 ], async (req, res) => {
   try {
